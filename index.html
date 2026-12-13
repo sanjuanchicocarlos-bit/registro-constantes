@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Registro de constantes</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1240e0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Constantes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0d1220,#eef1fb);--mut:light-dark(#4a5270,#a8b0cc);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#c9d2f0,#2a3352);--acc:#1240e0;--acc2:light-dark(#1240e0,#7d9bff);--warn:light-dark(#a33a00,#ffb27a);--ok:light-dark(#0b7a3b,#6fdc9d)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}
+header{background:var(--acc);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 0}
+header.demo{background:#c25400}
+header .in,main{max-width:900px;margin:0 auto}
+h1{font-size:30px;line-height:1.05;margin:0 0 4px}
+#st{font-size:15px;opacity:.95;margin:0 0 12px;min-height:1.4em;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#stT{flex:1 1 200px}#st .dot{width:12px;height:12px;border-radius:50%;background:#9fb3ff;flex:none}
+#st .dot.ok{background:#4ee08a}#st .dot.w{background:#ffcf4d}#st .dot.e{background:#ff6b6b}
+#st button{min-height:36px;padding:4px 12px;font-size:15px;background:#fff;color:var(--acc);border-radius:10px}
+nav{display:flex;gap:6px}
+nav a{flex:1 1 auto;text-align:center;color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:12px 4px;border-radius:12px 12px 0 0;background:rgba(255,255,255,.14)}
+nav a[aria-current]{background:var(--bg);color:var(--acc2)}
+main{padding:18px 16px calc(60px + env(safe-area-inset-bottom))}
+section[hidden]{display:none}
+h2{font-size:24px;margin:22px 0 10px;line-height:1.15}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:14px;min-height:52px;padding:10px 18px;cursor:pointer;background:var(--zone);color:var(--ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #f5b400;outline-offset:2px}
+button.pri{background:var(--acc);color:#fff;width:100%;font-size:24px;min-height:68px}
+button.del{background:transparent;color:var(--warn);border:2px solid currentColor}
+button:disabled{opacity:.6}
+input,textarea,select{font:inherit;font-size:20px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+.dict{background:var(--zone);border-radius:18px;padding:14px}
+.dict label{font-weight:700;font-size:20px;display:block;margin-bottom:6px}
+.drow{display:flex;gap:10px;align-items:stretch}
+.drow textarea{flex:1;min-height:96px;resize:vertical}
+#mic{width:84px;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--acc);color:#fff}
+#mic svg{width:34px;height:34px}
+#mic.on{background:#e0322b}
+.hint{font-size:15px;color:var(--mut);margin:8px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.f{border:2px solid var(--line);border-radius:14px;padding:8px 12px 10px;transition:background .4s}
+.f label{display:block;font-weight:700;font-size:17px}
+.f .u{font-size:14px;color:var(--mut);font-weight:400}
+.f input{border:0;padding:4px 0;font-size:30px;font-weight:700;background:transparent}
+.f.wide{grid-column:1/-1}.fh{display:flex;align-items:center;justify-content:space-between;gap:8px}.fm{min-height:44px;width:48px;padding:0;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}.fm.on{background:#e0322b}.tri{display:flex;gap:8px;align-items:center}.tri input{flex:1;border:2px solid var(--line);border-radius:10px;padding:4px 8px;font-size:26px;text-align:center}.tri .avg{flex:1.1;font-size:15px;color:var(--mut);text-align:center}
+.f.hit{background:light-dark(#fff4c2,#3a3410)}
+.f.bad{border-color:var(--warn)}
+.when{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
+.when label,.nota label{font-size:15px;color:var(--mut);display:block}
+.nota{margin-bottom:14px}
+.nota input{font-size:18px}
+#msg{min-height:1.5em;margin:12px 0 0;font-weight:700}
+.w{color:var(--warn)}.k{color:var(--ok)}
+.edit{display:flex;gap:10px;margin-top:10px}.edit button{flex:1}
+.last li{padding:8px 0;border-bottom:1px solid var(--line);list-style:none}
+.last{padding:0;margin:0}
+.range{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.range button{min-height:48px;padding:8px 14px}
+.range button[aria-pressed=true]{background:var(--acc);color:#fff}
+.range label{font-size:15px;color:var(--mut)}
+.range input{font-size:17px;padding:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.stat{background:var(--zone);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-size:28px;line-height:1.1}
+.stat span{font-size:14px;color:var(--mut)}
+.ch{margin:18px 0}
+.ch h3{margin:0 0 4px;font-size:18px}
+.ch .box{width:100%}
+svg text{font:12px system-ui,sans-serif;fill:var(--mut)}
+svg .gl{stroke:var(--line);stroke-width:1}
+.empty{color:var(--mut);font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:14px;color:var(--mut)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--zone)}
+.btns{display:grid;gap:10px;margin:14px 0}
+.paper{overflow-x:auto;background:#fff;color:#111;border-radius:6px;padding:18px;border:1px solid var(--line);margin-top:16px}
+.paper svg text{fill:#555}.paper svg .gl{stroke:#ddd}
+.paper table{font-size:13px}.paper th,.paper td{border-color:#ddd;padding:5px 6px}.paper th{color:#555}
+.small{font-size:14px;color:var(--mut)}
+table.med td.d{text-align:center;font-weight:700;font-size:18px}table.med td.z{color:var(--mut);font-weight:400}table.med th{text-align:center}table.med th:first-child{text-align:left}
+table.med td:nth-child(5),table.med td:nth-child(6),table.med th:nth-child(5),table.med th:nth-child(6){text-align:left;white-space:normal;min-width:120px}
+#m-new{margin-top:6px}
+@media(max-width:420px){nav{gap:4px}nav a{font-size:15px;padding:12px 6px}}
+@media(max-width:600px){table.med thead{display:none}table.med tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 8px;padding:12px 0;border-bottom:1px solid var(--line)}table.med td{border:0;padding:2px 0;white-space:normal}table.med td:first-child,table.med td:nth-child(5),table.med td:nth-child(6){grid-column:1/-1;text-align:left}table.med td:first-child{font-size:19px}table.med td.d::before{display:block;font-size:13px;font-weight:400;color:var(--mut)}table.med td:nth-child(2)::before{content:"Desayuno"}table.med td:nth-child(3)::before{content:"Comida"}table.med td:nth-child(4)::before{content:"Cena"}table.med td:empty{display:none}}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+svg .band{fill:light-dark(#ffe1dc,#3a1a18)}svg .ref{stroke:var(--mut);stroke-dasharray:5 4;stroke-width:1.2}.paper svg .band{fill:#fde3df}.paper svg .ref{stroke:#888}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);margin:0 0 4px}.lg i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+#gate{position:fixed;inset:0;background:var(--bg);z-index:60;overflow:auto;padding:calc(24px + env(safe-area-inset-top)) 18px 40px}
+#gate .in{max-width:520px;margin:0 auto}
+#gate h1{color:var(--acc2);margin-bottom:12px}
+.opt{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:18px}.opt input{width:26px;height:26px;flex:none;margin-top:3px}
+@media(prefers-reduced-motion:reduce){.f{transition:none}}
+</style>
+</head>
+<body>
+<div id="gate" hidden><div class="in">
+<h1>Registro de constantes</h1>
+<div id="g-login" hidden>
+<p>Los datos se guardan en su OneDrive (carpeta JASF). Para abrirlos, entre con su cuenta de Microsoft.</p>
+<button class="pri" id="g-entrar" type="button">Entrar con Microsoft</button>
+<p class="small">La app no guarda ningún dato fuera de su OneDrive y de este móvil.</p>
+</div>
+<div id="g-carpeta" hidden>
+<p>Elija dónde están los datos. Solo hay que hacerlo una vez en cada móvil.</p>
+<label class="opt"><input type="radio" name="gm" value="own" checked><span>Carpeta de <b>mi</b> OneDrive:<input id="g-path" value="JASF" style="margin-top:6px"></span></label>
+<label class="opt"><input type="radio" name="gm" value="share"><span>Carpeta que <b>otra persona</b> ha compartido conmigo. Pegue aquí el enlace de la carpeta:<input id="g-link" placeholder="https://1drv.ms/f/…" style="margin-top:6px"></span></label>
+<button class="pri" id="g-usar" type="button">Usar esta carpeta</button>
+<p id="g-msg" role="status" style="font-weight:700"></p>
+<p class="small">Dentro se crea la carpeta «Registro de constantes» con los datos, el Excel y las copias diarias.</p>
+</div>
+</div></div>
+
+<header id="hdr"><div class="in">
+<h1>Registro de constantes</h1>
+<p id="st"><span class="dot" id="dot"></span><span id="stT">Cargando…</span><button type="button" id="stBtn" hidden></button></p>
+<nav>
+<a href="#anotar" id="t-anotar">Anotar</a>
+<a href="#datos" id="t-datos">Datos</a>
+<a href="#medicacion" id="t-medicacion">Medicación</a>
+<a href="#informe" id="t-informe">Informe</a>
+</nav></div></header>
+<main>
+
+<section id="anotar">
+<div class="dict">
+<label for="dicta">Dígalo o escríbalo aquí</label>
+<div class="drow">
+<textarea id="dicta" placeholder="Ejemplo: orina 450, pulso 72 75 74, tensión 12 7, 11 6, 12 7, saturación 95 96 95, peso 76"></textarea>
+<button id="mic" type="button" hidden aria-label="Dictar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg><span id="micT">Hablar</span></button>
+</div>
+<button type="button" id="clr" style="margin-top:8px;min-height:44px;font-size:16px">Borrar lo dictado</button>
+<p class="hint" id="hint">Pulse el micrófono del teclado del móvil y diga los datos. Las casillas de abajo se rellenan solas; revíselas antes de guardar.</p>
+</div>
+
+<div class="grid" id="fields"></div>
+
+<div class="when">
+<div><label for="fecha" id="lfecha">Día de la medición</label><input type="date" id="fecha"></div>
+<div><label for="hora">Hora</label><input type="time" id="hora"></div>
+</div>
+<p id="jorn" class="small" style="margin:-4px 0 12px"></p>
+<div id="ochoBox" hidden class="dict" style="margin:-4px 0 14px;padding:10px 14px"><b>La orina vaciada cerca de las 8:00, ¿a qué día cuenta?</b><div style="display:flex;gap:8px;margin-top:8px"><button type="button" id="oAyer" style="flex:1"></button><button type="button" id="oHoy" style="flex:1"></button></div></div>
+<div class="nota"><label for="nota">Nota (opcional)</label><input id="nota" maxlength="200" placeholder="Ej.: mareo por la mañana"></div>
+
+<button class="pri" id="save" type="button">Guardar</button>
+<div class="edit" id="editBar" hidden>
+<button type="button" id="cancel">Cancelar</button>
+<button type="button" class="del" id="delete">Borrar registro</button>
+</div>
+<p id="msg" role="status"></p>
+<p id="hoy" class="small"></p>
+<p id="medAviso" hidden style="background:light-dark(#fff1e8,#3a2214);border-left:6px solid #b3390a;border-radius:10px;padding:10px 14px;font-weight:700"></p>
+
+<h2>Últimos registros</h2>
+<ul class="last" id="last"><li class="empty">Todavía no hay registros.</li></ul>
+</section>
+
+<section id="datos" hidden>
+<div class="range" id="range1"></div>
+<div class="stats" id="stats"></div>
+<div id="charts"></div>
+<h2>Ingresos y visitas</h2>
+<ul class="last" id="evl"></ul>
+<details id="evd"><summary class="btn" style="display:inline-flex;align-items:center;margin-top:10px">Añadir ingreso o visita</summary>
+<div class="when" style="margin-top:10px"><div><label for="evt">Tipo</label><select id="evt"><option>Ingreso hospitalario</option><option>Visita a UCA</option><option>Otro</option></select></div><div><label for="evn">Nota</label><input id="evn" maxlength="120"></div></div>
+<div class="when"><div><label for="ev1">Desde</label><input type="date" id="ev1"></div><div><label for="ev2">Hasta (alta)</label><input type="date" id="ev2"></div></div>
+<button type="button" id="evs">Guardar evento</button> <span id="evm" class="small"></span>
+</details>
+<h2>Tomas</h2>
+<p class="small">Cada fila es una toma. Toque una para corregirla o borrarla.</p>
+<div class="scroll"><table><thead><tr><th>Día</th><th>Registro</th><th>Orina ml</th><th>Pulso</th><th>Tensión</th><th>SpO₂ %</th><th>Peso kg</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+
+<section id="medicacion" hidden>
+<h2 style="margin-top:4px">Pauta de medicación</h2>
+<p id="pfecha" style="background:var(--zone);border-left:6px solid #b3390a;border-radius:10px;padding:10px 14px;font-size:18px;margin:6px 0 14px"></p>
+<div class="scroll"><table class="med"><thead><tr><th>Medicamento</th><th>Desayuno</th><th>Comida</th><th>Cena</th><th>Frecuencia</th><th>Observaciones</th></tr></thead><tbody id="mtb"></tbody></table></div>
+<p class="small">Toque un medicamento para corregirlo o quitarlo.</p>
+<button type="button" id="m-new">Añadir medicamento</button>
+<details id="medd"><summary hidden></summary>
+<div class="dict" style="margin-top:12px">
+<div class="nota"><label for="m-med">Medicamento</label><input id="m-med" maxlength="80"></div>
+<div class="grid" style="margin:8px 0">
+<div class="f"><label for="m-des">Desayuno</label><input id="m-des" maxlength="10" placeholder="0"></div>
+<div class="f"><label for="m-com">Comida</label><input id="m-com" maxlength="10" placeholder="0"></div>
+<div class="f"><label for="m-cen">Cena</label><input id="m-cen" maxlength="10" placeholder="0"></div>
+</div>
+<div class="nota"><label for="m-frec">Frecuencia</label><input id="m-frec" list="frecs" maxlength="60"><datalist id="frecs"><option>Todos los días</option><option>Días alternos</option><option>Cada 15 días</option><option>Acorde a pauta</option></datalist></div>
+<div class="nota"><label for="m-obs">Observaciones</label><input id="m-obs" maxlength="120"></div>
+<div class="nota"><label for="m-mot">Motivo del cambio / quién lo indica</label><input id="m-mot" maxlength="160" placeholder="Ej.: cardiólogo, consulta del 12/12"></div>
+<div class="edit"><button type="button" class="pri" id="m-save" style="font-size:20px;min-height:56px">Guardar</button></div>
+<div class="edit"><button type="button" class="del" id="m-del" hidden>Quitar de la pauta</button></div>
+<p id="m-msg" class="small" role="status"></p>
+</div></details>
+<h2>Historial de cambios</h2>
+<p class="small">Queda anotado cada alta, cambio o baja de un medicamento. No se puede borrar desde la app.</p>
+<ul class="last" id="mhist"></ul>
+</section>
+
+<section id="informe" hidden>
+<div class="range" id="range2"></div>
+<div style="margin-top:14px"><label for="nombre" class="small">Nombre del paciente (aparece en el informe)</label><input id="nombre" maxlength="80"></div>
+<label style="display:flex;gap:10px;align-items:center;margin-top:12px;font-size:17px"><input type="checkbox" id="incMed" checked style="width:24px;height:24px"> Incluir la pauta de medicación en el informe</label>
+<div class="btns">
+<button class="pri" id="upHtml" type="button">Guardar informe en OneDrive</button>
+<button type="button" id="dlHtml">Descargar informe en este móvil</button>
+<button type="button" id="dlCsv">Descargar tabla para Excel (CSV)</button>
+<button type="button" id="copy">Copiar tabla (pegar en Excel)</button>
+</div>
+<p id="msg2" class="small" role="status"></p>
+<p class="small">El informe se guarda en JASF › Registro de constantes › Informes. Ábralo desde el ordenador y use Imprimir (o Guardar como PDF). Además, el archivo «Registro de constantes.xlsx» de esa carpeta se actualiza solo con todos los datos.</p>
+<div class="paper" id="preview"></div>
+
+<h2>Datos y cuenta</h2>
+<div class="dict">
+<p id="acc" style="margin:0 0 8px;font-weight:700"></p>
+<p id="bkUlt" class="small" style="margin:0 0 10px"></p>
+<div class="btns" style="margin:0">
+<button type="button" id="syncBtn">Sincronizar ahora</button>
+<button type="button" id="impBtn">Importar copia de la app anterior (.json)</button>
+<input type="file" id="impFile" accept=".json,application/json" hidden>
+<button type="button" id="expBtn">Descargar todos los datos (.json)</button>
+<button type="button" id="dirBtn">Cambiar carpeta de OneDrive</button>
+<button type="button" class="del" id="outBtn">Cerrar sesión en este móvil</button>
+</div>
+<p id="accMsg" role="status" style="font-weight:700"></p>
+<p class="small" style="margin-bottom:0">Cada día se guarda sola una copia en JASF › Registro de constantes › copias. Al cerrar sesión se borran los datos de este móvil; los de OneDrive no se tocan.</p>
+</div>
+</section>
+</main>
+
+<script src="config.js"></script>
+<script src="vendor/msal-browser.min.js"></script>
+<script src="vendor/xlsx.mini.min.js" defer></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
